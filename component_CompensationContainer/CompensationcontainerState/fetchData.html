@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the fetchData method from the CompensationcontainerState class, for the Dart programming language.">
+  <title>fetchData method - CompensationcontainerState class - CompensationContainer library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">remote_pc2</a></li>
+    <li><a href="../../component_CompensationContainer">component\CompensationContainer.dart</a></li>
+    <li><a href="../../component_CompensationContainer/CompensationcontainerState-class.html">CompensationcontainerState</a></li>
+    <li class="self-crumb">fetchData method</li>
+  </ol>
+  <div class="self-name">fetchData</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <div class="toggle" id="theme-button" title="Toggle brightness">
+    <label for="theme">
+      <input type="checkbox" id="theme" value="light-theme">
+      <span id="dark-theme-button" class="material-symbols-outlined">
+        dark_mode
+      </span>
+      <span id="light-theme-button" class="material-symbols-outlined">
+        light_mode
+      </span>
+    </label>
+  </div>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="component_CompensationContainer&#47;CompensationcontainerState-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">fetchData</span> method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="name ">fetchData</span>(<wbr>)
+
+      
+
+    </section>
+    
+<section class="desc markdown">
+  <p>서버의 'techconfig.json' 파일을 요청하여 현재 설정 값을 가져옵니다.</p>
+<p>가져온 데이터가 현재 상태와 다를 경우에만 UI를 갱신합니다.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; fetchData() async {
+  try {
+    final response = await http.get(Uri.parse(
+        &#39;http:&#47;&#47;${Provider.of&lt;IPModel&gt;(context, listen: false).currentIP}:${Provider.of&lt;IPModel&gt;(context, listen: false).currentPORT}&#47;json&#47;techconfig.json&#39;));
+    if (response.statusCode == 200) {
+      final Map&lt;String, dynamic&gt; data = json.decode(response.body);
+      if (compSpec0 != data[&#39;comps0&#39;] ||
+          compSpec1 != data[&#39;comps1&#39;] ||
+          compSpec2 != data[&#39;comps2&#39;] ||
+          compSpec3 != data[&#39;comps3&#39;] ||
+          compSpec4 != data[&#39;comps4&#39;] ||
+          compSpec5 != data[&#39;comps5&#39;] ||
+          compSpec6 != data[&#39;comps6&#39;] ||
+          compSpec7 != data[&#39;comps7&#39;] ||
+          compSpec8 != data[&#39;comps8&#39;] ||
+          compSpec9 != data[&#39;comps9&#39;] ||
+          compSpec10 != data[&#39;comps10&#39;] ||
+          compSpec11 != data[&#39;comps11&#39;] ||
+          compSpec12 != data[&#39;comps12&#39;] ||
+          compSpec13 != data[&#39;comps13&#39;]) {
+        compSpec0 = data[&#39;comps0&#39;];
+        compSpec1 = data[&#39;comps1&#39;];
+        compSpec2 = data[&#39;comps2&#39;];
+        compSpec3 = data[&#39;comps3&#39;];
+        compSpec4 = data[&#39;comps4&#39;];
+        compSpec5 = data[&#39;comps5&#39;];
+        compSpec6 = data[&#39;comps6&#39;];
+        compSpec7 = data[&#39;comps7&#39;];
+        compSpec8 = data[&#39;comps8&#39;];
+        compSpec9 = data[&#39;comps9&#39;];
+        compSpec10 = data[&#39;comps10&#39;];
+        compSpec11 = data[&#39;comps11&#39;];
+        compSpec12 = data[&#39;comps12&#39;];
+        compSpec13 = data[&#39;comps13&#39;];
+        compensationController0.text = compSpec0;
+        compensationController1.text = compSpec1;
+        compensationController2.text = compSpec2;
+        compensationController3.text = compSpec3;
+        compensationController4.text = compSpec4;
+        compensationController5.text = compSpec5;
+        compensationController6.text = compSpec6;
+        compensationController7.text = compSpec7;
+        compensationController8.text = compSpec8;
+        compensationController9.text = compSpec9;
+        compensationController10.text = compSpec10;
+        compensationController11.text = compSpec11;
+        compensationController12.text = compSpec12;
+        compensationController13.text = compSpec13;
+      }
+    }
+  } catch (error) {
+    print(&#39;techconfig fetching12 : $error&#39;);
+  }
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">remote_pc2</a></li>
+    <li><a href="../../component_CompensationContainer">CompensationContainer</a></li>
+    <li><a href="../../component_CompensationContainer/CompensationcontainerState-class.html">CompensationcontainerState</a></li>
+    <li class="self-crumb">fetchData method</li>
+</ol>
+
+    <h5>CompensationcontainerState class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    remote_pc2
+      1.0.0+1
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

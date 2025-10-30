@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the sendGetRequestToServer method from the LogPageState class, for the Dart programming language.">
+  <title>sendGetRequestToServer method - LogPageState class - log library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">remote_pc2</a></li>
+    <li><a href="../../log">log.dart</a></li>
+    <li><a href="../../log/LogPageState-class.html">LogPageState</a></li>
+    <li class="self-crumb">sendGetRequestToServer method</li>
+  </ol>
+  <div class="self-name">sendGetRequestToServer</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <div class="toggle" id="theme-button" title="Toggle brightness">
+    <label for="theme">
+      <input type="checkbox" id="theme" value="light-theme">
+      <span id="dark-theme-button" class="material-symbols-outlined">
+        dark_mode
+      </span>
+      <span id="light-theme-button" class="material-symbols-outlined">
+        light_mode
+      </span>
+    </label>
+  </div>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="log&#47;LogPageState-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">sendGetRequestToServer</span> method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="name ">sendGetRequestToServer</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="sendGetRequestToServer-param-s"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">s</span>, </span></li>
+<li><span class="parameter" id="sendGetRequestToServer-param-b"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">b</span>, </span></li>
+<li><span class="parameter" id="sendGetRequestToServer-param-page"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">page</span></span></li>
+</ol>)
+
+      
+
+    </section>
+    
+<section class="desc markdown">
+  <p>로그 레벨 설정 변경 또는 페이지 이동 명령을 서버로 전송합니다 (HTTP GET).</p>
+<p>param s: 명령어를 나타내는 문자입니다 ('g', 'h', 'b', 'c', 'e').
+param b: 값 파라미터 사용 여부 (주로 페이지 이동 시 true).
+param page: 값 파라미터 (주로 페이지 번호 또는 boolean을 나타내는 1/0).</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; sendGetRequestToServer(String s, bool b, int page) async {
+  &#47;&#47; bool 값을 1 또는 0으로 변환 (체크박스 상태 전송 시)
+  int i = b
+      ? page
+      : (page == 1 ? 1 : 0); &#47;&#47; b가 true면 page 값 그대로, false면 page가 1이면 1, 아니면 0
+
+  String queryString =
+      &#39;http:&#47;&#47;${Provider.of&lt;IPModel&gt;(context, listen: false).currentIP}:${Provider.of&lt;IPModel&gt;(context, listen: false).currentPORT}&#47;system_log.html?set=$s&amp;value=$i&#39;;
+
+  try {
+    final response = await http.get(Uri.parse(queryString));
+    if (response.statusCode == 200) {
+      print(&#39;Get request success (log setting&#47;navigation)&#39;);
+      print(queryString);
+      &#47;&#47; 페이지 이동 명령 (&#39;b&#39;, &#39;c&#39;) 성공 시 UI 즉시 업데이트 (선택 사항)
+      &#47;&#47; if ((s == &#39;b&#39; || s == &#39;c&#39;) &amp;&amp; mounted) {
+      &#47;&#47;    fetchData(); &#47;&#47; 서버 상태를 다시 가져와 정확한 페이지 번호 반영
+      &#47;&#47; }
+    }
+  } catch (error) {
+    print(&#39;GET request failed (log setting&#47;navigation): $error&#39;);
+    print(queryString);
+  }
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">remote_pc2</a></li>
+    <li><a href="../../log">log</a></li>
+    <li><a href="../../log/LogPageState-class.html">LogPageState</a></li>
+    <li class="self-crumb">sendGetRequestToServer method</li>
+</ol>
+
+    <h5>LogPageState class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    remote_pc2
+      1.0.0+1
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

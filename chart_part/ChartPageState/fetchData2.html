@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the fetchData2 method from the ChartPageState class, for the Dart programming language.">
+  <title>fetchData2 method - ChartPageState class - chart_part library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">remote_pc2</a></li>
+    <li><a href="../../chart_part">chart_part.dart</a></li>
+    <li><a href="../../chart_part/ChartPageState-class.html">ChartPageState</a></li>
+    <li class="self-crumb">fetchData2 method</li>
+  </ol>
+  <div class="self-name">fetchData2</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <div class="toggle" id="theme-button" title="Toggle brightness">
+    <label for="theme">
+      <input type="checkbox" id="theme" value="light-theme">
+      <span id="dark-theme-button" class="material-symbols-outlined">
+        dark_mode
+      </span>
+      <span id="light-theme-button" class="material-symbols-outlined">
+        light_mode
+      </span>
+    </label>
+  </div>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="chart_part&#47;ChartPageState-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">fetchData2</span> method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+<span class="returntype">void</span>
+<span class="name ">fetchData2</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="fetchData2-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span></span></li>
+</ol>)
+
+      
+
+    </section>
+    
+<section class="desc markdown">
+  <p>TCP 소켓을 통해 주기적으로 서버에 데이터 요청을 보내고 응답을 처리하는 메인 루프입니다.</p>
+<p>50ms 간격으로 서버에 연결하여 특정 바이트(27, 165, 16, 1)를 전송하고,
+응답 데이터를 받아 parseData를 호출하여 차트 데이터를 업데이트합니다.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">void fetchData2(BuildContext context) {
+  &#47;&#47; Cell 구분선 데이터 초기화
+  separate.setRange(66, 82, List.filled(82 - 66, 301));
+  separate.setRange(146, 210, List.filled(210 - 146, 301));
+  &#47;&#47; ... [다른 구분선 설정] ...
+
+  final String serverIp = Provider.of&lt;IPModel&gt;(context, listen: false).currentIP;
+  const int serverPort = 10;
+
+  Future&lt;void&gt; requestLoop() async {
+    while (shouldContinue &amp;&amp; mounted) { &#47;&#47; context.mounted 대신 mounted 사용
+      final DateTime requestTime = DateTime.now();
+      Socket? socket; &#47;&#47; Socket 객체를 null 허용으로 선언
+      try {
+        socket = await Socket.connect(serverIp, serverPort, timeout: const Duration(milliseconds: 200)); &#47;&#47; 연결 타임아웃 추가
+        socket.add([27, 165, 16, 1]);
+        await socket.flush();
+
+        final chunk = await socket.first.timeout(
+          const Duration(milliseconds: 200),
+          onTimeout: () {
+            throw TimeoutException(&#39;First-byte timed out&#39;);
+          },
+        );
+        final DateTime responseTime = DateTime.now();
+
+        if (!mounted) break; &#47;&#47; 응답 처리 전 unmount 체크
+
+        if (chunk.isNotEmpty) {
+          requestCount++;
+          final chartData = utf8.decode(chunk).trim(); &#47;&#47; 예외 처리 추가 가능성 있음
+          parseData(chartData);
+
+          dispCount++;
+          if (dispCount &gt;= 1000) {
+            &#47;&#47; 데이터 리스트 초기화 (메모리 관리)
+            displayDataList.clear();
+            reorderedData.clear();
+            dispCount = 0;
+          }
+        }
+      } catch (error) {
+        debugPrint(&#39;fetchData2 error: $error at ${DateTime.now()}&#39;);
+        &#47;&#47; 연결 실패 또는 타임아웃 시 잠시 대기 후 재시도
+        await Future.delayed(const Duration(milliseconds: 500));
+      } finally {
+         &#47;&#47; socket이 null이 아니고 연결되었다면 안전하게 destroy 호출
+         &#47;&#47; await socket?.close(); &#47;&#47; flush 후 close 시도
+         socket?.destroy();
+      }
+       &#47;&#47; 정상 처리 후 짧은 지연, 에러 시에는 위에서 더 긴 지연 적용됨
+       if (shouldContinue &amp;&amp; mounted) {
+           await Future.delayed(const Duration(milliseconds: 50));
+       }
+    }
+    print(&quot;Chart data fetching loop stopped.&quot;);
+  }
+
+  requestLoop(); &#47;&#47; 루프 시작
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">remote_pc2</a></li>
+    <li><a href="../../chart_part">chart_part</a></li>
+    <li><a href="../../chart_part/ChartPageState-class.html">ChartPageState</a></li>
+    <li class="self-crumb">fetchData2 method</li>
+</ol>
+
+    <h5>ChartPageState class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    remote_pc2
+      1.0.0+1
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

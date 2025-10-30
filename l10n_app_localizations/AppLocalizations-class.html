@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the AppLocalizations class from the app_localizations library, for the Dart programming language.">
+  <title>AppLocalizations class - app_localizations library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">remote_pc2</a></li>
+    <li><a href="../l10n_app_localizations">l10n\app_localizations.dart</a></li>
+    <li class="self-crumb">AppLocalizations class</li>
+  </ol>
+  <div class="self-name">AppLocalizations</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <div class="toggle" id="theme-button" title="Toggle brightness">
+    <label for="theme">
+      <input type="checkbox" id="theme" value="light-theme">
+      <span id="dark-theme-button" class="material-symbols-outlined">
+        dark_mode
+      </span>
+      <span id="light-theme-button" class="material-symbols-outlined">
+        light_mode
+      </span>
+    </label>
+  </div>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="l10n_app_localizations&#47;l10n_app_localizations-library-sidebar.html"
+    data-below-sidebar="l10n_app_localizations&#47;AppLocalizations-class-sidebar.html">
+    <div>
+<h1><span class="kind-class">AppLocalizations</span> class 
+    <a href="https://dart.dev/language/class-modifiers#abstract" class="feature feature-abstract" title="This type can not be directly constructed.">abstract</a>
+ 
+</h1></div>
+
+    
+<section class="desc markdown">
+  <p>Callers can lookup localized strings with an instance of AppLocalizations
+returned by <code>AppLocalizations.of(context)</code>.</p>
+<p>Applications need to include <code>AppLocalizations.delegate()</code> in their app's
+<code>localizationDelegates</code> list, and the locales they support in the app's
+<code>supportedLocales</code> list. For example:</p>
+<pre class="language-dart"><code class="language-dart">import 'l10n/app_localizations.dart';
+
+return MaterialApp(
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: MyApplicationHome(),
+);
+</code></pre>
+<h2 id="update-pubspecyaml">Update pubspec.yaml</h2>
+<p>Please make sure to update your pubspec.yaml to include the following
+packages:</p>
+<pre class="language-yaml"><code class="language-yaml">dependencies:
+  # Internationalization support.
+  flutter_localizations:
+    sdk: flutter
+  intl: any # Use the pinned version from flutter_localizations
+
+  # Rest of dependencies
+</code></pre>
+<h2 id="ios-applications">iOS Applications</h2>
+<p>iOS applications define key application metadata, including supported
+locales, in an Info.plist file that is built into the application bundle.
+To configure the locales supported by your app, you’ll need to edit this
+file.</p>
+<p>First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+Then, in the Project Navigator, open the Info.plist file under the Runner
+project’s Runner folder.</p>
+<p>Next, select the Information Property List item, select Add Item from the
+Editor menu, then select Localizations from the pop-up menu.</p>
+<p>Select and expand the newly-created Localizations item then, for each
+locale your application supports, add a new item and select the locale
+you wish to add from the pop-up menu in the Value field. This list should
+be consistent with the languages listed in the AppLocalizations.supportedLocales
+property.</p>
+</section>
+
+
+    <section>
+      <dl class="dl-horizontal">
+        
+
+        
+        
+
+          <dt>Implementers</dt>
+          <dd><ul class="comma-separated clazz-relationships">
+              <li><a href="../l10n_app_localizations_en/AppLocalizationsEn-class.html">AppLocalizationsEn</a></li>
+              <li><a href="../l10n_app_localizations_ko/AppLocalizationsKo-class.html">AppLocalizationsKo</a></li>
+          </ul></dd>
+
+        
+        
+
+
+      </dl>
+    </section>
+
+    
+  <section class="summary offset-anchor" id="constructors">
+    <h2>Constructors</h2>
+    <dl class="constructor-summary-list">
+        <dt id="AppLocalizations" class="callable">
+          <span class="name"><a href="../l10n_app_localizations/AppLocalizations/AppLocalizations.html">AppLocalizations</a></span><span class="signature">(<span class="parameter" id="-param-locale"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">locale</span></span>)</span>
+        </dt>
+        <dd>
+          
+        </dd>
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor"
+      id="instance-properties">
+    <h2>Properties</h2>
+    <dl class="properties">
+        <dt id="admin" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/admin.html">admin</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @admin.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="alarm_count_label" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/alarm_count_label.html">alarm_count_label</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @alarm_count_label.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="alarm_count_label_dialog" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/alarm_count_label_dialog.html">alarm_count_label_dialog</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @alarm_count_label_dialog.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="cancle" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/cancle.html">cancle</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @cancle.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="clear_count_button" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/clear_count_button.html">clear_count_button</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @clear_count_button.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="clear_count_title" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/clear_count_title.html">clear_count_title</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @clear_count_title.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="close" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/close.html">close</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @close.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="confirm_clear_count_content" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/confirm_clear_count_content.html">confirm_clear_count_content</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @confirm_clear_count_content.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="confirm_clear_count_title" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/confirm_clear_count_title.html">confirm_clear_count_title</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @confirm_clear_count_title.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="connected" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/connected.html">connected</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @connected.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="controller_status_label" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/controller_status_label.html">controller_status_label</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @controller_status_label.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="current_ip_label" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/current_ip_label.html">current_ip_label</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @current_ip_label.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="current_login_info" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/current_login_info.html">current_login_info</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @current_login_info.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="display_label" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/display_label.html">display_label</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @display_label.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="display_page" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/display_page.html">display_page</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @display_page.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="error_invalid_ip_or_port" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/error_invalid_ip_or_port.html">error_invalid_ip_or_port</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @error_invalid_ip_or_port.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="error_title" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/error_title.html">error_title</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @error_title.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="hashCode" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/hashCode.html">hashCode</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  The hash code for this object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="home_label" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/home_label.html">home_label</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @home_label.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="incoming_count_label_dialog" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/incoming_count_label_dialog.html">incoming_count_label_dialog</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @incoming_count_label_dialog.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="incoming_label" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/incoming_label.html">incoming_label</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @incoming_label.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="information_title" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/information_title.html">information_title</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @information_title.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="ip_address_label" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/ip_address_label.html">ip_address_label</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @ip_address_label.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="ip_port_change_button" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/ip_port_change_button.html">ip_port_change_button</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @ip_port_change_button.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="ip_port_settings" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/ip_port_settings.html">ip_port_settings</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @ip_port_settings.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="localeName" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/localeName.html">localeName</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="login_error" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/login_error.html">login_error</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @login_error.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="login_prompt" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/login_prompt.html">login_prompt</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @login_prompt.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="login_success_title" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/login_success_title.html">login_success_title</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @login_success_title.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="login_title" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/login_title.html">login_title</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @login_title.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="logout" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/logout.html">logout</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @logout.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="logout_label" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/logout_label.html">logout_label</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @logout_label.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="network_configuration" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/network_configuration.html">network_configuration</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @network_configuration.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="network_configuration_page" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/network_configuration_page.html">network_configuration_page</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @network_configuration_page.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="not_connected" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/not_connected.html">not_connected</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @not_connected.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="ok" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/ok.html">ok</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @ok.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="outgoing_count_label_dialog" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/outgoing_count_label_dialog.html">outgoing_count_label_dialog</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @outgoing_count_label_dialog.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="outgoing_label" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/outgoing_label.html">outgoing_label</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @outgoing_label.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="password_label" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/password_label.html">password_label</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @password_label.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="port_label" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/port_label.html">port_label</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @port_label.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="port_number_label" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/port_number_label.html">port_number_label</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @port_number_label.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="reset" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/reset.html">reset</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @reset.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="role_label" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/role_label.html">role_label</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @role_label.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="runtimeType" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  A representation of the runtime type of the object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="save" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/save.html">save</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @save.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="success" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/success.html">success</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @success.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="success_clear" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/success_clear.html">success_clear</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @success_clear.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="success_clear_count" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/success_clear_count.html">success_clear_count</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @success_clear_count.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="success_ip_port_changed" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/success_ip_port_changed.html">success_ip_port_changed</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @success_ip_port_changed.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="success_title" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/success_title.html">success_title</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @success_title.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="system_label" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/system_label.html">system_label</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @system_label.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="system_log" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/system_log.html">system_log</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @system_log.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="system_log_page" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/system_log_page.html">system_log_page</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @system_log_page.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="system_status" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/system_status.html">system_status</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @system_status.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="tech" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/tech.html">tech</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @tech.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="unknown" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/unknown.html">unknown</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @unknown.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="user" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/user.html">user</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @user.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="user_name_label" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/user_name_label.html">user_name_label</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @user_name_label.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="username_label" class="property">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/username_label.html">username_label</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  No description provided for @username_label.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+
+    
+  <section
+      class="summary offset-anchor inherited"
+      id="instance-methods">
+    <h2>Methods</h2>
+    <dl class="callables">
+        <dt id="noSuchMethod" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/noSuchMethod.html">noSuchMethod</a></span><span class="signature">(<wbr><span class="parameter" id="noSuchMethod-param-invocation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Invocation-class.html">Invocation</a></span> <span class="parameter-name">invocation</span></span>)
+    <span class="returntype parameter">&#8594; dynamic</span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Invoked when a nonexistent method or property is accessed.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="toString" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/toString.html">toString</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  A string representation of this object.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor inherited"
+      id="operators">
+    <h2>Operators</h2>
+    <dl class="callables">
+        <dt id="operator ==" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/operator_equals.html">operator ==</a></span><span class="signature">(<wbr><span class="parameter" id="==-param-other"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">other</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  The equality operator.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+    
+  <section class="summary offset-anchor" id="static-methods">
+    <h2>Static Methods</h2>
+    <dl class="callables">
+        <dt id="of" class="callable">
+  <span class="name"><a href="../l10n_app_localizations/AppLocalizations/of.html">of</a></span><span class="signature">(<wbr><span class="parameter" id="of-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span></span>)
+    <span class="returntype parameter">&#8594; <a href="../l10n_app_localizations/AppLocalizations-class.html">AppLocalizations</a>?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  
+  
+
+</dd>
+
+    </dl>
+  </section>
+    
+
+  <section class="summary offset-anchor" id="constants">
+    <h2>Constants</h2>
+    <dl class="properties">
+        <dt id="delegate" class="constant">
+    <span class="name "><a href="../l10n_app_localizations/AppLocalizations/delegate-constant.html">delegate</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/widgets/LocalizationsDelegate-class.html">LocalizationsDelegate</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../l10n_app_localizations/AppLocalizations-class.html">AppLocalizations</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  
+  
+
+</dd>
+
+        <dt id="localizationsDelegates" class="constant">
+    <span class="name "><a href="../l10n_app_localizations/AppLocalizations/localizationsDelegates-constant.html">localizationsDelegates</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/widgets/LocalizationsDelegate-class.html">LocalizationsDelegate</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A list of this localizations delegate along with the default localizations
+delegates.
+  
+
+</dd>
+
+        <dt id="supportedLocales" class="constant">
+    <span class="name "><a href="../l10n_app_localizations/AppLocalizations/supportedLocales-constant.html">supportedLocales</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-ui/Locale-class.html">Locale</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A list of this localizations delegate's supported locales.
+  
+
+</dd>
+
+    </dl>
+  </section>
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">remote_pc2</a></li>
+    <li><a href="../l10n_app_localizations">app_localizations</a></li>
+    <li class="self-crumb">AppLocalizations class</li>
+</ol>
+
+    <h5>app_localizations library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    remote_pc2
+      1.0.0+1
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

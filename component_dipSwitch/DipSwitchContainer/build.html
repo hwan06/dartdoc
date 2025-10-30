@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the build method from the DipSwitchContainer class, for the Dart programming language.">
+  <title>build method - DipSwitchContainer class - dipSwitch library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">remote_pc2</a></li>
+    <li><a href="../../component_dipSwitch">component\dipSwitch.dart</a></li>
+    <li><a href="../../component_dipSwitch/DipSwitchContainer-class.html">DipSwitchContainer</a></li>
+    <li class="self-crumb">build method</li>
+  </ol>
+  <div class="self-name">build</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <div class="toggle" id="theme-button" title="Toggle brightness">
+    <label for="theme">
+      <input type="checkbox" id="theme" value="light-theme">
+      <span id="dark-theme-button" class="material-symbols-outlined">
+        dark_mode
+      </span>
+      <span id="light-theme-button" class="material-symbols-outlined">
+        light_mode
+      </span>
+    </label>
+  </div>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="component_dipSwitch&#47;DipSwitchContainer-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">build</span> method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+  <div>
+    <ol class="annotation-list">
+        <li>@<a href="https://api.flutter.dev/flutter/dart-core/override-constant.html">override</a></li>
+    </ol>
+  </div>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span>
+<span class="name ">build</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="build-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span></span></li>
+</ol>)
+
+      <div class="features"><span class="feature">override</span></div>
+
+    </section>
+    
+<section class="desc markdown">
+  <p>위젯의 UI를 빌드합니다.</p>
+<p>returns 구성된 Column 위젯을 반환합니다.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">@override
+Widget build(BuildContext context) {
+  return Column(
+    mainAxisAlignment: MainAxisAlignment.center,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(left: 140),
+        child: Text(
+          &#39;BYTE →&#39;,
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            fontFamily: &#39;Roboto&#39;,
+            fontSize: 12,
+          ),
+        ),
+      ),
+      &#47;&#47; 열 번호 표시
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SizedBox(width: 35),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: List.generate(16, (i) {
+              final byteIndex = i + 1;
+              final lines = (tooltipMsg[byteIndex] ?? const &lt;String&gt;[])
+                  .where((s) =&gt; s.trim().isNotEmpty)
+                  .toList();
+
+              final tipText = lines.isEmpty
+                  ? &#39;No tips for BYTE$byteIndex&#39;
+                  : lines.join(&#39;\n&#39;);
+
+              return SizedBox(
+                width: 40,
+                child: Center(
+                  child: Tooltip(
+                    message: tipText,
+                    waitDuration: const Duration(milliseconds: 250),
+                    showDuration: const Duration(seconds: 6),
+                    triggerMode: TooltipTriggerMode.longPress, &#47;&#47; 모바일 고려
+                    preferBelow: false,
+                    child: Text(
+                      &#39;$byteIndex&#39;,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontFamily: &#39;Roboto&#39;,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            }),
+          ),
+        ],
+      ),
+      &#47;&#47; 체크박스와 행 번호 표시
+      for (int i = 7; i &gt;= 0; i--)
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+              width: 35,
+              child: Center(
+                child: Text(
+                  &#39;bit ${(i - 7).abs()}&#39;,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontFamily: &#39;Roboto&#39;,
+                    fontSize: 16,
+                  ),
+                ),
+              ),
+            ),
+            for (int j = 0; j &lt; 16; j++)
+              SizedBox(
+                width: 40,
+                height: 40,
+                child: Checkbox(
+                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  value: dipSwitchList[j][i],
+                  onChanged: (v) =&gt; onChanged(j, i, v),
+                ),
+              ),
+          ],
+        ),
+
+      SizedBox(
+        height: 10,
+      ),
+
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SizedBox(
+            width: 60,
+            child: TextButton(
+              onPressed: clearBit,
+              style: TextButton.styleFrom(
+                foregroundColor: Colors.black,
+                backgroundColor: Colors.white,
+                shape: shape,
+              ),
+              child: Text(
+                &#39;Clear&#39;,
+                style: menuStyle,
+              ),
+            ),
+          ),
+          SizedBox(
+            width: 16,
+          ),
+          SizedBox(
+            width: 60,
+            child: TextButton(
+              onPressed: sendDataToServer,
+              style: TextButton.styleFrom(
+                foregroundColor: Colors.black,
+                backgroundColor: Colors.white,
+                shape: shape,
+              ),
+              child: Text(
+                &#39;Save&#39;,
+                style: menuStyle,
+              ),
+            ),
+          ),
+        ],
+      ),
+    ],
+  );
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">remote_pc2</a></li>
+    <li><a href="../../component_dipSwitch">dipSwitch</a></li>
+    <li><a href="../../component_dipSwitch/DipSwitchContainer-class.html">DipSwitchContainer</a></li>
+    <li class="self-crumb">build method</li>
+</ol>
+
+    <h5>DipSwitchContainer class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    remote_pc2
+      1.0.0+1
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

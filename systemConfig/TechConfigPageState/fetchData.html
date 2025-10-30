@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the fetchData method from the TechConfigPageState class, for the Dart programming language.">
+  <title>fetchData method - TechConfigPageState class - systemConfig library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">remote_pc2</a></li>
+    <li><a href="../../systemConfig">systemConfig.dart</a></li>
+    <li><a href="../../systemConfig/TechConfigPageState-class.html">TechConfigPageState</a></li>
+    <li class="self-crumb">fetchData method</li>
+  </ol>
+  <div class="self-name">fetchData</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <div class="toggle" id="theme-button" title="Toggle brightness">
+    <label for="theme">
+      <input type="checkbox" id="theme" value="light-theme">
+      <span id="dark-theme-button" class="material-symbols-outlined">
+        dark_mode
+      </span>
+      <span id="light-theme-button" class="material-symbols-outlined">
+        light_mode
+      </span>
+    </label>
+  </div>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="systemConfig&#47;TechConfigPageState-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">fetchData</span> method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+<span class="returntype">void</span>
+<span class="name ">fetchData</span>(<wbr>)
+
+      
+
+    </section>
+    
+<section class="desc markdown">
+  <p>500ms마다 서버의 'techconfig.json' 파일을 요청하여 모든 설정 값을 가져옵니다.</p>
+<p>가져온 데이터가 현재 상태와 다를 경우 UI 상태 변수 및 컨트롤러들을 업데이트합니다.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">void fetchData() {
+  &#47;&#47; ... [fetchData 로직 - 이전 답변과 유사] ...
+  if (!mounted) {
+    return;
+  }
+  &#47;&#47; Cancel previous timer if exists and active
+  timer?.cancel();
+
+  timer = Timer.periodic(const Duration(milliseconds: 500), (Timer t) async {
+    if (!mounted) {
+      &#47;&#47; Check mounted at the beginning of the callback
+      t.cancel();
+      return;
+    }
+    try {
+      final response = await http.get(Uri.parse(
+          &#39;http:&#47;&#47;${Provider.of&lt;IPModel&gt;(context, listen: false).currentIP}:${Provider.of&lt;IPModel&gt;(context, listen: false).currentPORT}&#47;json&#47;techconfig.json&#39;));
+
+      if (!mounted) return; &#47;&#47; Check mounted after await
+
+      if (response.statusCode == 200) {
+        final Map&lt;String, dynamic&gt; data = json.decode(response.body);
+
+        &#47;&#47; Check if any data point has changed
+        bool changed = pcOut != data[&#39;almo&#39;] ||
+            pcIn != data[&#39;almi&#39;] ||
+            almVolume != data[&#39;almv&#39;] ||
+            &#47;&#47; ... [rest of the comparisons] ...
+            aisleAlmCycleTime != data[&#39;icyct&#39;]; &#47;&#47; Last comparison
+
+        if (changed) {
+          if (mounted) {
+            &#47;&#47; Check mounted right before setState
+            setState(() {
+              &#47;&#47; Update all state variables based on &#39;data&#39; map
+              pcOut = data[&#39;almo&#39;];
+              isCheckedPcOut = pcOut == &#39;1&#39;;
+              pcIn = data[&#39;almi&#39;];
+              isCheckedPcIn = pcIn == &#39;1&#39;;
+
+              almVolume = data[&#39;almv&#39;];
+              selectedAlmVolume = int.tryParse(almVolume) ?? 0;
+              volumeListValue =
+                  volumeList.keys.elementAtOrNull(selectedAlmVolume);
+
+              &#47;&#47; ... [Update all other variables similarly, parsing and converting as needed] ...
+              almColor = data[&#39;col&#39;];
+              selectedAlmColor = int.tryParse(almColor) ?? 0;
+              colorListValue =
+                  colorList.keys.elementAtOrNull(selectedAlmColor);
+
+              almCycle = data[&#39;cyc&#39;];
+              selectedAlmCycle = int.tryParse(almCycle) ?? 0;
+              cycleListValue =
+                  cycleList.keys.elementAtOrNull(selectedAlmCycle);
+
+              almCycleTime = data[&#39;cyct&#39;];
+              selectedAlmCycleTime = int.tryParse(almCycleTime) ?? 0;
+              cycleTimeListValue =
+                  cycleTimeList.keys.elementAtOrNull(selectedAlmCycleTime);
+
+              &#47;&#47; Aisle&#47;Platen Alarm
+              aisleAlmVolume = data[&#39;ialmv&#39;];
+              selectedAisleAlmVolume = int.tryParse(aisleAlmVolume) ?? 0;
+              aislevolumeListValue = aislevolumeList.keys
+                  .elementAtOrNull(selectedAisleAlmVolume);
+
+              aisleAlmColor = data[&#39;icol&#39;];
+              selectedAisleAlmColor = int.tryParse(aisleAlmColor) ?? 0;
+              aislecolorListValue =
+                  aislecolorList.keys.elementAtOrNull(selectedAisleAlmColor);
+
+              aisleAlmCycle = data[&#39;icyc&#39;];
+              selectedAisleAlmCycle = int.tryParse(aisleAlmCycle) ?? 0;
+              aislecycleListValue =
+                  aislecycleList.keys.elementAtOrNull(selectedAisleAlmCycle);
+
+              aisleAlmCycleTime = data[&#39;icyct&#39;];
+              selectedAisleAlmCycleTime =
+                  int.tryParse(aisleAlmCycleTime) ?? 0;
+              aislecycleTimeListValue = aislecycleTimeList.keys
+                  .elementAtOrNull(selectedAisleAlmCycleTime);
+
+              numOfAisle = data[&#39;ais&#39;];
+              int currentSelectedAisle = int.tryParse(numOfAisle) ?? 1;
+              if (selectedAisle != currentSelectedAisle) {
+                &#47;&#47; Only update if changed
+                selectedAisle = currentSelectedAisle;
+                aisleListValue = selectedAisle.toString();
+                numberOfAisle = generateNumberOfAisle(
+                    selectedAisle + 1); &#47;&#47; Regenerate aisle list
+              }
+
+              reverseInstall = data[&#39;ins&#39;];
+              isCheckedReverseInstall = reverseInstall == &#39;1&#39;;
+              ambLight = data[&#39;ambl&#39;];
+              inCheckedAmbLight = ambLight == &#39;1&#39;;
+              ambAlarm = data[&#39;amba&#39;];
+              isCheckedAmbAlarm = ambAlarm == &#39;1&#39;;
+
+              relayTime = data[&#39;relayt&#39;];
+              &#47;&#47; Update controller only if text differs
+              if (rtController.text != relayTime) {
+                rtController.text = relayTime;
+              }
+
+              gateOutput = data[&#39;outs&#39;];
+              selectedValue = gateOutput == &#39;1&#39; ? 1 : 0;
+
+              numOfPedestal = data[&#39;pd&#39;];
+              List&lt;String&gt; pdParts = numOfPedestal.split(&#39;,&#39;);
+              if (pdParts.length &gt;= 7) {
+                &#47;&#47; Ensure enough parts
+                pd = [
+                  pdParts[0] == &#39;1&#39;,
+                  pdParts[1] == &#39;1&#39;,
+                  pdParts[2] == &#39;1&#39;,
+                  pdParts[3] == &#39;1&#39;,
+                  pdParts[4] == &#39;1&#39;,
+                  pdParts[5] == &#39;1&#39;,
+                  pdParts[6] == &#39;1&#39;,
+                ];
+              }
+
+              listFreq = data[&#39;freq&#39;];
+              List&lt;String&gt; freqParts = listFreq.split(&#39;,&#39;);
+              if (freqParts.length &gt;= 3) {
+                &#47;&#47; Update controllers&#47;values only if they differ
+                if (adController.text != freqParts[0])
+                  adController.text = freqParts[0];
+                int currentSelectedFilter = int.tryParse(freqParts[1]) ?? 0;
+                if (selectedFilter != currentSelectedFilter) {
+                  selectedFilter = currentSelectedFilter;
+                  filterListValue =
+                      filterList.keys.elementAtOrNull(selectedFilter);
+                }
+                if (hzController.text != freqParts[2])
+                  hzController.text = freqParts[2];
+
+                &#47;&#47; DIP Switch update
+                if (freqParts.length &gt;= 19) {
+                  &#47;&#47; Need at least 3 + 16 parts
+                  for (int i = 0; i &lt; 16; i++) {
+                    receivedValue[i] =
+                        int.tryParse(freqParts[i + 3], radix: 16) ?? 0;
+                    binaryString[i] = convertToBinaryString(receivedValue[i]);
+                    for (int j = 0; j &lt; 8; j++) {
+                      &#47;&#47; Avoid unnecessary updates if the value hasn&#39;t changed
+                      bool newValue = binaryString[i].length &gt; j &amp;&amp;
+                          binaryString[i][j] == &#39;1&#39;;
+                      if (dipSwitchList[i][j] != newValue) {
+                        dipSwitchList[i][j] = newValue;
+                      }
+                    }
+                  }
+                }
+              }
+
+              date = data[&#39;date&#39;]; &#47;&#47; YYMMDDhhmmss&gt;HHMMSS
+              List&lt;String&gt; dateParts = date.split(&#39;&gt;&#39;);
+              if (dateParts.length == 2) {
+                String dateStr = &#39;20${dateParts[0]}&#39;; &#47;&#47; Add century
+                String timeStr = dateParts[1];
+                try {
+                  &#47;&#47; Parse into DateTime object
+                  currentDate = DateTime.parse(
+                      &#39;${dateStr.substring(0, 4)}-${dateStr.substring(4, 6)}-${dateStr.substring(6, 8)} ${timeStr.substring(0, 2)}:${timeStr.substring(2, 4)}:${timeStr.substring(4, 6)}&#39;);
+                } catch (e) {
+                  print(&quot;Error parsing date&#47;time from server: $e&quot;);
+                  &#47;&#47; Keep previous currentDate or set to now()
+                }
+              }
+            });
+          }
+        }
+      }
+    } catch (error) {
+      print(&#39;TechConfig fetching error: $error&#39;);
+      &#47;&#47; Optionally set state to indicate error or clear fields
+      if (mounted) {
+        &#47;&#47; Example: Clear some fields or show error state
+        &#47;&#47; setState(() { isConnected = false; &#47;* ... clear other fields ... *&#47; });
+      }
+    }
+  });
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">remote_pc2</a></li>
+    <li><a href="../../systemConfig">systemConfig</a></li>
+    <li><a href="../../systemConfig/TechConfigPageState-class.html">TechConfigPageState</a></li>
+    <li class="self-crumb">fetchData method</li>
+</ol>
+
+    <h5>TechConfigPageState class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    remote_pc2
+      1.0.0+1
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

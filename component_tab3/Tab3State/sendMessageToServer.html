@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the sendMessageToServer method from the Tab3State class, for the Dart programming language.">
+  <title>sendMessageToServer method - Tab3State class - tab3 library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">remote_pc2</a></li>
+    <li><a href="../../component_tab3">component\tab3.dart</a></li>
+    <li><a href="../../component_tab3/Tab3State-class.html">Tab3State</a></li>
+    <li class="self-crumb">sendMessageToServer method</li>
+  </ol>
+  <div class="self-name">sendMessageToServer</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <div class="toggle" id="theme-button" title="Toggle brightness">
+    <label for="theme">
+      <input type="checkbox" id="theme" value="light-theme">
+      <span id="dark-theme-button" class="material-symbols-outlined">
+        dark_mode
+      </span>
+      <span id="light-theme-button" class="material-symbols-outlined">
+        light_mode
+      </span>
+    </label>
+  </div>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="component_tab3&#47;Tab3State-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">sendMessageToServer</span> method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="name ">sendMessageToServer</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="sendMessageToServer-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span> <span class="parameter-name">message</span></span></li>
+</ol>)
+
+      
+
+    </section>
+    
+<section class="desc markdown">
+  <p>입력된 BYTE 데이터를 TCP 소켓을 통해 서버로 전송합니다.</p>
+<p>param message: 전송할 바이트 데이터 리스트입니다 (int).</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; sendMessageToServer(List&lt;int&gt; message) async {
+  const String serverIp = &#39;169.254.1.1&#39;; &#47;&#47; 서버 IP 주소
+  const int serverPort = 10; &#47;&#47; 서버 포트 번호
+  setState(() =&gt; isLoading = true);
+
+  try {
+    Socket socket = await Socket.connect(serverIp, serverPort);
+    socket.add(message);
+    print(&#39;Sent: $message&#39;);
+
+    List&lt;int&gt; data;
+    try {
+      &#47;&#47; 서버로부터 응답 기다리기 (타임아웃 추가 고려 가능)
+      data = await socket.first
+          .timeout(const Duration(seconds: 5)); &#47;&#47; 예: 5초 타임아웃
+    } on TimeoutException {
+      print(&#39;❌ Socket timeout&#39;);
+      data = []; &#47;&#47; 타임아웃 시 빈 리스트
+      hexStrings = [&#39;Timeout&#39;]; &#47;&#47; 타임아웃 메시지 설정
+    } on StateError {
+      print(&#39;❌ No data received or stream closed&#39;);
+      data = []; &#47;&#47; 데이터 없음 또는 스트림 오류 시 빈 리스트
+      hexStrings = [&#39;No Response&#39;]; &#47;&#47; 응답 없음 메시지 설정
+    }
+
+    &#47;&#47; 정상 응답 처리 (data가 비어있지 않을 때만)
+    if (data.isNotEmpty) {
+      hexStrings = data
+          .map((d) =&gt; d.toRadixString(16).toUpperCase().padLeft(2, &#39;0&#39;))
+          .toList();
+      print(&#39;Received: $hexStrings&#39;);
+    }
+
+    socket.destroy(); &#47;&#47; 연결 종료
+  } catch (e) {
+    print(&#39;❌ Connection error: $e&#39;);
+    hexStrings = [&#39;Error&#39;]; &#47;&#47; 연결 오류 메시지 설정
+  } finally {
+    setState(() =&gt; isLoading = false);
+  }
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">remote_pc2</a></li>
+    <li><a href="../../component_tab3">tab3</a></li>
+    <li><a href="../../component_tab3/Tab3State-class.html">Tab3State</a></li>
+    <li class="self-crumb">sendMessageToServer method</li>
+</ol>
+
+    <h5>Tab3State class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    remote_pc2
+      1.0.0+1
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

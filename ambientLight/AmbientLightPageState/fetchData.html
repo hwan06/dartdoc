@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the fetchData method from the AmbientLightPageState class, for the Dart programming language.">
+  <title>fetchData method - AmbientLightPageState class - ambientLight library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">remote_pc2</a></li>
+    <li><a href="../../ambientLight">ambientLight.dart</a></li>
+    <li><a href="../../ambientLight/AmbientLightPageState-class.html">AmbientLightPageState</a></li>
+    <li class="self-crumb">fetchData method</li>
+  </ol>
+  <div class="self-name">fetchData</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <div class="toggle" id="theme-button" title="Toggle brightness">
+    <label for="theme">
+      <input type="checkbox" id="theme" value="light-theme">
+      <span id="dark-theme-button" class="material-symbols-outlined">
+        dark_mode
+      </span>
+      <span id="light-theme-button" class="material-symbols-outlined">
+        light_mode
+      </span>
+    </label>
+  </div>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="ambientLight&#47;AmbientLightPageState-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">fetchData</span> method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="name ">fetchData</span>(<wbr>)
+
+      
+
+    </section>
+    
+<section class="desc markdown">
+  <p>1초마다 서버의 'amblight.json' 파일을 요청하여 현재 설정 값을 가져옵니다.</p>
+<p>가져온 데이터가 현재 상태와 다를 경우에만 UI를 갱신합니다.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; fetchData() async {
+  timer = Timer.periodic(Duration(milliseconds: 1000), (Timer t) async {
+    try {
+      final response = await http.get(Uri.parse(
+          &#39;http:&#47;&#47;${Provider.of&lt;IPModel&gt;(context, listen: false).currentIP}:${Provider.of&lt;IPModel&gt;(context, listen: false).currentPORT}&#47;json&#47;amblight.json&#39;));
+      if (response.statusCode == 200) {
+        jsonData = response.body;
+        final Map&lt;String, dynamic&gt; data = json.decode(response.body);
+        if (mounted &amp;&amp; &#47;&#47; 위젯이 아직 화면에 있는지 확인
+            (numColor != data[&#39;numc&#39;] ||
+                c1 != data[&#39;c1&#39;] ||
+                c1t != data[&#39;c1t&#39;] ||
+                c2 != data[&#39;c2&#39;] ||
+                c2t != data[&#39;c2t&#39;] ||
+                c3 != data[&#39;c3&#39;] ||
+                c3t != data[&#39;c3t&#39;])) {
+          setState(() {
+            numColor = data[&#39;numc&#39;];
+            c1 = data[&#39;c1&#39;];
+            _c1Controller.text = c1; &#47;&#47; 서버 값으로 컨트롤러 업데이트
+            selectedColor1 = Color(int.parse(c1.replaceAll(&quot;#&quot;, &quot;ff&quot;),
+                radix: 16)); &#47;&#47; HEX -&gt; Color 변환
+            c1t = data[&#39;c1t&#39;];
+            _c1tController.text = c1t;
+
+            c2 = data[&#39;c2&#39;];
+            _c2Controller.text = c2;
+            selectedColor2 =
+                Color(int.parse(c2.replaceAll(&quot;#&quot;, &quot;ff&quot;), radix: 16));
+            c2t = data[&#39;c2t&#39;];
+            _c2tController.text = c2t;
+
+            c3 = data[&#39;c3&#39;];
+            _c3Controller.text = c3;
+            selectedColor3 =
+                Color(int.parse(c3.replaceAll(&quot;#&quot;, &quot;ff&quot;), radix: 16));
+            c3t = data[&#39;c3t&#39;];
+            _c3tController.text = c3t;
+
+            &#47;&#47; numColor 값에 따라 selectedNum과 numListValue 업데이트
+            selectedNum = (int.tryParse(numColor) ?? 1) - 1;
+            if (selectedNum &gt;= 0 &amp;&amp; selectedNum &lt; numList.length) {
+              numListValue = numList.keys.elementAt(selectedNum);
+            } else {
+              selectedNum = 0; &#47;&#47; 기본값으로 설정
+              numListValue = numList.keys.first;
+            }
+
+            &#47;&#47; 높이 업데이트
+            if (numColor == &#39;1&#39;) {
+              height = 60;
+            } else if (numColor == &#39;2&#39;) {
+              height = 110;
+            } else {
+              height = 150;
+            }
+          });
+        }
+      }
+    } catch (error) {
+      if (mounted) {
+        &#47;&#47; 에러 발생 시에도 mounted 확인
+        t.cancel();
+        print(&#39;ambient fetching : $error&#39;);
+        setState(() {
+          &#47;&#47; 에러 발생 시 UI 초기화
+          _c1Controller.text = &#39;&#39;;
+          _c1tController.text = &#39;&#39;;
+          _c2Controller.text = &#39;&#39;;
+          _c2tController.text = &#39;&#39;;
+          _c3Controller.text = &#39;&#39;;
+          _c3tController.text = &#39;&#39;;
+          selectedNum = 0;
+          numListValue = numList.keys.first;
+          height = 60;
+          selectedColor1 = Colors.blue; &#47;&#47; 기본 색상으로 초기화
+          selectedColor2 = Colors.blue;
+          selectedColor3 = Colors.blue;
+        });
+      } else {
+        t.cancel(); &#47;&#47; 위젯이 unmount된 경우 타이머만 취소
+      }
+    }
+  });
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">remote_pc2</a></li>
+    <li><a href="../../ambientLight">ambientLight</a></li>
+    <li><a href="../../ambientLight/AmbientLightPageState-class.html">AmbientLightPageState</a></li>
+    <li class="self-crumb">fetchData method</li>
+</ol>
+
+    <h5>AmbientLightPageState class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    remote_pc2
+      1.0.0+1
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

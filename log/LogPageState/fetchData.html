@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the fetchData method from the LogPageState class, for the Dart programming language.">
+  <title>fetchData method - LogPageState class - log library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">remote_pc2</a></li>
+    <li><a href="../../log">log.dart</a></li>
+    <li><a href="../../log/LogPageState-class.html">LogPageState</a></li>
+    <li class="self-crumb">fetchData method</li>
+  </ol>
+  <div class="self-name">fetchData</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <div class="toggle" id="theme-button" title="Toggle brightness">
+    <label for="theme">
+      <input type="checkbox" id="theme" value="light-theme">
+      <span id="dark-theme-button" class="material-symbols-outlined">
+        dark_mode
+      </span>
+      <span id="light-theme-button" class="material-symbols-outlined">
+        light_mode
+      </span>
+    </label>
+  </div>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="log&#47;LogPageState-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">fetchData</span> method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="name ">fetchData</span>(<wbr>)
+
+      
+
+    </section>
+    
+<section class="desc markdown">
+  <p>1초마다 서버의 'log.json' 파일을 요청하여 로그 데이터와 설정을 가져옵니다.</p>
+<p>가져온 데이터가 현재 상태와 다를 경우 로그 텍스트, 페이지 정보, 로그 레벨 설정을 업데이트합니다.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; fetchData() async {
+  &#47;&#47; Timer가 이미 실행 중이면 중복 실행 방지
+  if (timer != null &amp;&amp; timer!.isActive) return;
+
+  timer = Timer.periodic(const Duration(milliseconds: 1000), (Timer t) async {
+    &#47;&#47; 위젯이 unmounted 상태면 타이머 중지 및 종료
+    if (!mounted) {
+      t.cancel();
+      return;
+    }
+    try {
+      final response = await http.get(Uri.parse(
+          &#39;http:&#47;&#47;${Provider.of&lt;IPModel&gt;(context, listen: false).currentIP}:${Provider.of&lt;IPModel&gt;(context, listen: false).currentPORT}&#47;json&#47;log.json&#39;));
+      &#47;&#47; 위젯이 unmounted 상태면 응답 처리 중단
+      if (!mounted) return;
+
+      if (response.statusCode == 200) {
+        Map&lt;String, dynamic&gt; data = json.decode(response.body);
+
+        &#47;&#47; 데이터 변경 감지 및 상태 업데이트
+        bool logChanged = jsonLog != data[&#39;log&#39;];
+        bool configChanged = jsonLogConfig != data[&#39;logconf&#39;];
+
+        if (logChanged || configChanged) {
+          setState(() {
+            if (logChanged) {
+              jsonLog = data[&#39;log&#39;];
+              &#47;&#47; ... [로그 파싱 및 포맷팅 로직] ...
+              List&lt;String&gt; logParts = jsonLog.split(&#39; &#39;);
+              List&lt;String&gt; formattedLogs = [];
+              &#47;&#47; ... (기존 로직과 동일) ...
+              logText = formattedLogs.join(&#39;\n&#39;);
+            }
+            if (configChanged) {
+              jsonLogConfig = data[&#39;logconf&#39;];
+              List&lt;String&gt; logConfigParts = jsonLogConfig.split(&#39;,&#39;);
+              &#47;&#47; 설정 값 파싱 및 상태 업데이트 (null 또는 범위 오류 방지 강화)
+              totalPages = int.tryParse(logConfigParts[0]) ?? 1;
+              int serverCurrentPage = int.tryParse(logConfigParts[1]) ?? 1;
+              &#47;&#47; 서버에서 받은 페이지 번호가 현재 UI 페이지 번호와 다를 때만 업데이트
+              if (currentPage != serverCurrentPage) {
+                currentPage = serverCurrentPage.clamp(1, totalPages); &#47;&#47; 범위 보정
+                _textEditingController.text = currentPage.toString();
+              }
+              checkboxPatron =
+                  logConfigParts.length &gt; 2 &amp;&amp; logConfigParts[2] == &#39;1&#39;;
+              checkboxConfig =
+                  logConfigParts.length &gt; 3 &amp;&amp; logConfigParts[3] == &#39;1&#39;;
+              checkboxReaderStat =
+                  logConfigParts.length &gt; 4 &amp;&amp; logConfigParts[4] == &#39;1&#39;;
+              checkboxRefresh =
+                  logConfigParts.length &gt; 5 &amp;&amp; logConfigParts[5] == &#39;1&#39;;
+            }
+          });
+        }
+      }
+    } catch (error) {
+      &#47;&#47; 에러 발생 시 타이머 중지 고려 또는 재시도 로직 추가
+      print(&#39;Log fetching error: $error&#39;);
+      &#47;&#47; t.cancel(); &#47;&#47; 필요한 경우 타이머 중지
+    }
+  });
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">remote_pc2</a></li>
+    <li><a href="../../log">log</a></li>
+    <li><a href="../../log/LogPageState-class.html">LogPageState</a></li>
+    <li class="self-crumb">fetchData method</li>
+</ol>
+
+    <h5>LogPageState class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    remote_pc2
+      1.0.0+1
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+
